@@ -7,6 +7,7 @@ import MapPage from './pages/MapPage.jsx'
 import ReviewPage from './pages/ReviewPage.jsx'
 import Tip from './pages/Tip'
 import TipThanks from './pages/TipThanks'
+import Onboarding from './pages/Onboarding.jsx'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/tip" element={<Tip />} />
         <Route path="/tip/thanks" element={<TipThanks />} />
+        <Route path="/onboarding" element={<Onboarding />} />
       </Routes>
     </>
   )

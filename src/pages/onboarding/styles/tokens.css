@@ -1,0 +1,15 @@
+.onboarding {
+  --pull-yellow: #FDD600;
+  --pull-cream: #EDE3A7;
+  --text: #FFFFFF;
+  --pull-blue: #99B1FE;
+  --pull-green: #4DB07B;
+  --pull-olive: #524E37;
+  --pull-charcoal: #33322B;
+  --error: #FF6B5E;
+  --font-heading: 'Pull Text', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 12px;
+  --field-gap: 20px;
+}
+@media (min-width: 1024px) { .onboarding { --field-gap: 16px; } }

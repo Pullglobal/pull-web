@@ -119,7 +119,7 @@ export default function Tip() {
 
         <h2 style={s.heading}>Send a tip</h2>
         <p style={s.hint}>
-          100% goes to the artist. Tips are paid out monthly.
+          100% of this tip goes to the artist..
         </p>
 
         {/* Amount picker */}

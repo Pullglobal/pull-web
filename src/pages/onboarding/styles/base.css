@@ -1,0 +1,27 @@
+@font-face {
+  font-family: 'Pull Text';
+  src: url('/fonts/PullText-Regular.woff2') format('woff2'),
+       url('/fonts/PullText-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.onboarding {
+  min-height: 100vh;
+  background: var(--pull-charcoal);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.onboarding *, .onboarding *::before, .onboarding *::after { margin: revert; padding: revert; }
+.onboarding :where(button, input, select, textarea) { border: revert; background: revert; }
+.onboarding h1, .onboarding h2, .onboarding h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+.onboarding .page { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+@media (min-width: 1024px) { .onboarding .page { padding: 32px 16px; } }
