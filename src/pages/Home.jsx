@@ -269,18 +269,22 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  videoWrapper: {
+   videoWrapper: {
+    position: 'relative',
     width: '100%',
-    aspectRatio: '16 / 9',
-    borderRadius: '4px',
+    maxWidth: '340px',
+    aspectRatio: '9 / 16',
+    margin: '0 auto',
+    borderRadius: '16px',
     overflow: 'hidden',
-    border: '1.5px solid rgba(10,10,10,0.15)',
-    boxShadow: '0 8px 32px rgba(10,10,10,0.12)',
+    background: '#000',
   },
   videoFrame: {
+    position: 'absolute',
+    inset: 0,
     width: '100%',
     height: '100%',
-    display: 'block',
+    border: 'none',
   },
  
   eyebrow: {
