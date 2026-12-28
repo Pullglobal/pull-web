@@ -11,7 +11,7 @@ export default function Onboarding() {
   }, [])
 
   return (
-    <div className="onboarding">
+    <div className="onboarding" style={{ paddingTop: '72px' }}>
       <main className="page">
         <OnboardingForm />
       </main>
