@@ -123,7 +123,7 @@ export default function Home() {
             <div style={styles.videoWrapper}>
               <iframe
                 style={styles.videoFrame}
-                src="https://youtube.com/shorts/aHby47n9itw?feature=share"
+                                src="https://www.youtube.com/embed/aHby47n9itw"
                 title="Pull — music lives here"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
