@@ -13,13 +13,12 @@ h2.step-heading { font-size: clamp(1.125rem, 3.75vw, 1.6875rem); }
   position: relative;
   width: 100%;
   align-self: center;
-  aspect-ratio: 16 / 9;
+  max-width: 340px; aspect-ratio: 9 / 16;
   border-radius: 20px;
   overflow: hidden;
   background: #000;
 }
 .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (min-width: 1024px) { .video-embed { width: 50%; } }
 
 .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--field-gap); }
 .two-col > * { min-width: 0; }
