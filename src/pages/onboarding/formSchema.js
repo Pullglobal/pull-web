@@ -77,7 +77,7 @@ export const STEPS = [
     fields: [
       {
         key: 'dropLocation',
-        label: "Pick one location you'd like to drop:",
+        label: "Pick one location you'd like to drop. Get specific, add more details later in the form if needed:",
         type: 'location',
         required: true,
         width: 'half',
@@ -112,7 +112,7 @@ export const STEPS = [
       {
         key: 'locationIdeas',
         label:
-          'Do you have more locations in mind for the song(s) you\'ve submitted? If yes, please relay them below. Otherwise, put "N/A."',
+          'Do you have more locations in mind for the song(s) you\'ve submitted? If yes, please relay them below. Otherwise, put "N/A." Get specific.',
         type: 'paragraph',
         required: true,
         width: 'full',
@@ -120,7 +120,7 @@ export const STEPS = [
       { key: 'heardAbout', label: 'How did you hear about the platform?', type: 'paragraph', required: false, width: 'full' },
       {
         key: 'dataReport',
-        label: 'Are you interested in receiving a data report about your drop? (10$)',
+        label: 'Are you interested in receiving a data report about your drop? (fees may apploy, listener emails are provided free of charge)',
         type: 'choice',
         required: true,
         width: 'full',
