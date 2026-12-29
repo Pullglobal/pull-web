@@ -99,10 +99,10 @@ export default function Home() {
             </p>
             <div style={styles.heroActions}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <Link to="/create" style={styles.ctaPrimary}>
-                  Drop a Node →
+                <Link to="/onboarding" style={styles.ctaPrimary}>
+                  Apply to Drop →
                 </Link>
-                <span style={styles.desktopOnly}>desktop only</span>
+                <span style={styles.desktopOnly}>email info@pull.global for bespoke services</span>
               </div>
  
               <a
@@ -114,7 +114,6 @@ export default function Home() {
                 Download App ↓
               </a>
  
-              <a href="#how" style={styles.ctaSecondary}>How it works</a>
             </div>
           </div>
  
@@ -134,35 +133,6 @@ export default function Home() {
         </div>
       </section>
  
-      {/* HOW IT WORKS */}
-      <section id="how" style={styles.section}>
-        <p style={styles.sectionLabel}> how it works</p>
-        <div style={styles.steps}>
-          {[
-            {
-              n: '01',
-              title: 'Plant your sound',
-              body: 'Choose a location that means something. A corner where you wrote the song, a city block that shaped you, a venue you have a partnership with... Let your music live there.',
-            },
-            {
-              n: '02',
-              title: 'Set your radius',
-              body: 'Decide how far your node reaches, from a single doorway to a whole city block. Listeners have to be inside that radius to hear it.',
-            },
-            {
-              n: '03',
-              title: 'It goes live',
-              body: 'Your drop appears on the Pull map. Listeners walking by are pulled. They play it, they learn about you and have an unforgettable experience.',
-            },
-          ].map((s) => (
-            <div key={s.n} style={styles.step}>
-              <span style={styles.stepNum}>{s.n}</span>
-              <h3 style={styles.stepTitle}>{s.title}</h3>
-              <p style={styles.stepBody}>{s.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
  
       {/* DIVIDER */}
       <div style={styles.divider} />
@@ -196,27 +166,6 @@ export default function Home() {
       {/* DIVIDER */}
       <div style={styles.divider} />
  
-      {/* PRICING TEASER */}
-      <section style={styles.section}>
-        <p style={styles.sectionLabel}> drop pricing</p>
-        <div style={styles.pricingGrid}>
-          {[
-            { label: 'Base drop', value: '$10', note: 'Any node, any location' },
-            { label: 'Duration', value: '$3/day', note: 'or $20 for under 24hrs' },
-            { label: 'Radius', value: 'Variable', note: 'Scales with how far it reaches' },
-            { label: 'Per track', value: '$3', note: 'Add more songs to one drop' },
-          ].map((p) => (
-            <div key={p.label} style={styles.pricingCard}>
-              <p style={styles.pricingLabel}>{p.label}</p>
-              <p style={styles.pricingValue}>{p.value}</p>
-              <p style={styles.pricingNote}>{p.note}</p>
-            </div>
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', marginTop: '48px' }}>
-          <Link to="/create" style={styles.ctaPrimary}>Start your drop →</Link>
-        </div>
-      </section>
  
       {/* FOOTER */}
       <footer style={styles.footer}>

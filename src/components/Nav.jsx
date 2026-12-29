@@ -18,13 +18,13 @@ export default function Nav() {
           Info
         </Link>
         <Link
-          to="/create"
+          to="/onboarding"
           style={{
             ...styles.btn,
             background: pathname === '/create' ? 'var(--black)' : 'var(--black)',
           }}
         >
-          Drop a Node
+          Apply to Drop
         </Link>
       </div>
     </nav>
