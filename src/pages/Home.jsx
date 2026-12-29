@@ -95,7 +95,7 @@ export default function Home() {
             </h1>
             <p style={styles.sub}>
               Pull lets artists plant audio in real locations on a 3-D map,
-              allowing listeners to discover music where it belongs... in the real world.
+              allowing superfans to experience music where it belongs... in the real world. Watch the video to learn more.
             </p>
             <div style={styles.heroActions}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -154,7 +154,7 @@ export default function Home() {
             <p style={styles.bodyText}>
               For artists, Pull is here to revolutionize the release strategy. Songs don't belong in bios, they belong in the real world.
               As artists ourselves, our hope is that you will tell new stories, find new ways to prosper and rewrite the future of music with the tools this app offers.
-              For listeners, Pull is an adventure waiting to happen. Discover new music as you wander a new city or get out to experience a drop by your favorite artist.
+              For listeners, Pull is an adventure waiting to happen. Get out to experience a drop by your favorite artist or venture out to hear something new. 
             </p>
             <p style={styles.bodyText}>
               This isn't about racking up followers or appeasing an algorithm, it's about getting music out for the people and getting people out for the music.
