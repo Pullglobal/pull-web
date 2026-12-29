@@ -1,3 +1,4 @@
+import FeatureCarousel from '../components/FeatureCarousel.jsx'
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
  
@@ -132,6 +133,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <FeatureCarousel />
  
  
       {/* DIVIDER */}
