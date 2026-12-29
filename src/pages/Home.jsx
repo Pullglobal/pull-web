@@ -276,6 +276,8 @@ const styles = {
     borderRadius: '2px',
     letterSpacing: '0.04em',
     display: 'inline-block',
+    textAlign: 'center',
+    justifyContent: 'center',
   },
   desktopOnly: {
     fontFamily: 'var(--font-mono)',
