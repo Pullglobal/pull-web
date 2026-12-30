@@ -45,7 +45,7 @@ const EXTRA_DROPS = []
 
 const MAX_ALBUMS = 16
 const SHOW_UPCOMING = false // true also shows drops that have not started yet
-const HIDE = ['hjknm', 'random doodle', 'Strange', 'hbkb'] // just add new titles with quotes to keep it out of roation - zay
+const HIDE = ['hjknm', 'random doodle', 'Strange', 'hbkb' , 'cvbn'] // just add new titles with quotes to keep it out of roation - zay
 const APP_STORE = 'https://apps.apple.com/app/id6776660921'
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.zaylewistech.pull'
 
@@ -152,7 +152,11 @@ async function fetchDrops(signal) {
     .filter((row) => row.cover_art_url && row.latitude != null && row.longitude != null)
     .map((row) => toDrop(row, now))
     .filter((d) => SHOW_UPCOMING || d.status !== 'Upcoming')
-    .filter((d) => !HIDE.includes(d.id) && !HIDE.includes(d.track))
+    .filter((d) => {
+      const clean = (t) => String(t).toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim()
+      const hidden = HIDE.map(clean)
+      return !hidden.includes(clean(d.id)) && !hidden.includes(clean(d.track))
+    })
     .filter((d) => {
       // One song dropped in several places shows once.
       const same = `${d.track}|${d.title}`.toLowerCase()
