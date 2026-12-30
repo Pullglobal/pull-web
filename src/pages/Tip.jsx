@@ -129,11 +129,11 @@ export default function Tip() {
               key={amt}
               style={{
                 ...s.amountBtn,
-                background: selected === amt && !custom ? '#0A0A0A' : 'transparent',
-                color: selected === amt && !custom ? '#F5D000' : '#0A0A0A',
+                background: selected === amt && !custom ? 'var(--fg)' : 'transparent',
+                color: selected === amt && !custom ? 'var(--bg)' : 'var(--fg)',
                 border: selected === amt && !custom
-                  ? '2px solid #0A0A0A'
-                  : '2px solid rgba(10,10,10,0.2)',
+                  ? '2px solid var(--fg)'
+                  : '2px solid var(--line)',
               }}
               onClick={() => { setSelected(amt); setCustom('') }}
             >
@@ -180,7 +180,7 @@ const s = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '40px 20px',
-    background: '#FD500',
+    background: 'var(--bg)',
   },
   inner: {
     width: '100%',
@@ -195,7 +195,7 @@ const s = {
     fontFamily: 'var(--font-mono, monospace)',
     fontSize: '13px',
     letterSpacing: '0.15em',
-    opacity: 0.35,
+    opacity: 0.65,
     margin: 0,
   },
 
@@ -203,14 +203,13 @@ const s = {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
-    background: 'white',
-    border: '1.5px solid rgba(10,10,10,0.1)',
+    border: '1.5px solid var(--line)',
     borderRadius: '8px',
     padding: '16px 20px',
     width: '100%',
     boxSizing: 'border-box',
     textAlign: 'left',
-    background: '#FD000',
+    background: 'rgba(255,255,255,0.08)',
   },
   cover: {
     width: '64px',
@@ -223,14 +222,13 @@ const s = {
     width: '64px',
     height: '64px',
     borderRadius: '6px',
-    background: 'rgba(10,10,10,0.08)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     fontSize: '24px',
-    background: '#F5D000',
+    background: 'var(--fg)',
+    color: 'var(--bg)',
     flexShrink: 0,
-
   },
   artistInfo: { display: 'flex', flexDirection: 'column', gap: '4px' },
   artistName: {
@@ -238,14 +236,13 @@ const s = {
     fontSize: '16px',
     fontWeight: 700,
     margin: 0,
-    color: '#0A0A0A',
-    background: '#FD000',
+    color: 'var(--fg)',
   },
   trackTitle: {
     fontFamily: 'var(--font-body, sans-serif)',
     fontSize: '13px',
     margin: 0,
-    opacity: 0.5,
+    opacity: 0.65,
   },
 
   heading: {
@@ -254,12 +251,12 @@ const s = {
     fontWeight: 700,
     letterSpacing: '-0.02em',
     margin: 0,
-    color: '#0A0A0A',
+    color: 'var(--fg)',
   },
   hint: {
     fontFamily: 'var(--font-body, sans-serif)',
     fontSize: '14px',
-    opacity: 0.5,
+    opacity: 0.65,
     lineHeight: 1.6,
     margin: 0,
   },
@@ -285,9 +282,9 @@ const s = {
     display: 'flex',
     alignItems: 'center',
     width: '100%',
-    border: '1.5px solid rgba(10,10,10,0.15)',
+    border: '1.5px solid var(--line)',
     borderRadius: '6px',
-    background: 'white',
+    background: 'rgba(255,255,255,0.08)',
     overflow: 'hidden',
   },
   dollarSign: {
@@ -295,8 +292,8 @@ const s = {
     fontSize: '15px',
     fontWeight: 700,
     padding: '0 12px',
-    color: '#0A0A0A',
-    opacity: 0.4,
+    color: 'var(--fg)',
+    opacity: 0.65,
   },
   customInput: {
     flex: 1,
@@ -305,14 +302,15 @@ const s = {
     border: 'none',
     outline: 'none',
     padding: '14px 12px 14px 0',
-    background: '#FD500',
-    color: '#0A0A0A',
+    background: 'transparent',
+    color: 'var(--fg)',
+    colorScheme: 'dark',
   },
 
   errorText: {
     fontFamily: 'var(--font-mono, monospace)',
     fontSize: '12px',
-    color: '#B00020',
+    color: '#FF6B6B',
     margin: 0,
   },
 
@@ -333,7 +331,7 @@ const s = {
   legal: {
     fontFamily: 'var(--font-body, sans-serif)',
     fontSize: '11px',
-    opacity: 0.3,
+    opacity: 0.65,
     lineHeight: 1.7,
     margin: 0,
   },

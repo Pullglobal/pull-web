@@ -12,7 +12,7 @@ export default function Nav() {
           to="/"
           style={{
             ...styles.link,
-            borderBottom: pathname === '/' ? '2px solid var(--black)' : '2px solid transparent'
+            borderBottom: pathname === '/' ? '2px solid var(--fg)' : '2px solid transparent'
           }}
         >
           Info
@@ -21,7 +21,7 @@ export default function Nav() {
           to="/onboarding"
           style={{
             ...styles.btn,
-            background: pathname === '/create' ? 'var(--black)' : 'var(--black)',
+            background: 'var(--fg)',
           }}
         >
           Apply to Drop
@@ -42,8 +42,8 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: '18px 40px',
-    background: 'var(--yellow)',
-    borderBottom: '1.5px solid var(--black)',
+    background: 'var(--bg)',
+    borderBottom: '1.5px solid var(--fg)',
   },
   logo: {
     fontFamily: 'var(--font-mono)',
@@ -67,8 +67,8 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '13px',
     letterSpacing: '0.06em',
-    background: 'var(--black)',
-    color: 'var(--yellow)',
+    background: 'var(--fg)',
+    color: 'var(--bg)',
     padding: '10px 20px',
     borderRadius: '2px',
   },

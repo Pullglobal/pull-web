@@ -10,12 +10,14 @@ function WarpGrid() {
     const ctx = canvas.getContext('2d')
     let animFrame
     let t = 0
+    const lineColor = getComputedStyle(document.documentElement).getPropertyValue('--yellow').trim()
  
     const draw = () => {
       const W = canvas.width
       const H = canvas.height
       ctx.clearRect(0, 0, W, H)
-      ctx.strokeStyle = 'rgba(10,10,10,0.25)'
+      ctx.strokeStyle = lineColor
+      ctx.globalAlpha = 0.4
       ctx.lineWidth = 1
  
       const cols = 22
@@ -193,12 +195,14 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     overflow: 'hidden',
-    borderBottom: '1.5px solid var(--black)',
   },
   gridWrapper: {
     position: 'absolute',
     inset: 0,
     opacity: 0.6,
+    // Fade the grid out so the hero runs straight into the globe
+    WebkitMaskImage: 'linear-gradient(to bottom, #000 65%, transparent)',
+    maskImage: 'linear-gradient(to bottom, #000 65%, transparent)',
   },
   heroInner: {
     position: 'relative',
@@ -273,8 +277,8 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '15px',
     fontWeight: 700,
-    background: 'var(--black)',
-    color: '#00FF7F',
+    background: 'var(--fg)',
+    color: 'var(--bg)',
     padding: '16px 32px',
     borderRadius: '2px',
     letterSpacing: '0.04em',
@@ -286,7 +290,7 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '10px',
     letterSpacing: '0.08em',
-    opacity: 0.45,
+    opacity: 0.65,
     textAlign: 'center',
     display: 'block',
   },
@@ -295,18 +299,18 @@ const styles = {
     fontSize: '15px',
     fontWeight: 700,
     background: 'transparent',
-    color: 'var(--black)',
+    color: 'var(--fg)',
     padding: '16px 32px',
     borderRadius: '2px',
     letterSpacing: '0.04em',
     display: 'inline-block',
-    border: '1.5px solid var(--black)',
+    border: '1.5px solid var(--fg)',
   },
   ctaSecondary: {
     fontFamily: 'var(--font-mono)',
     fontSize: '13px',
     letterSpacing: '0.06em',
-    borderBottom: '1.5px solid var(--black)',
+    borderBottom: '1.5px solid var(--fg)',
     paddingBottom: '2px',
     opacity: 0.7,
     alignSelf: 'center',
@@ -322,12 +326,12 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
     letterSpacing: '0.1em',
-    opacity: 0.45,
+    opacity: 0.65,
     marginBottom: '48px',
   },
   divider: {
-    borderTop: '1.5px solid var(--black)',
-    opacity: 0.15,
+    borderTop: '1.5px solid var(--fg)',
+    opacity: 0.3,
     margin: '0 40px',
   },
  
@@ -338,13 +342,13 @@ const styles = {
     gap: '48px',
   },
   step: {
-    borderTop: '1.5px solid var(--black)',
+    borderTop: '1.5px solid var(--fg)',
     paddingTop: '24px',
   },
   stepNum: {
     fontFamily: 'var(--font-mono)',
     fontSize: '11px',
-    opacity: 0.35,
+    opacity: 0.65,
     letterSpacing: '0.1em',
     display: 'block',
     marginBottom: '16px',
@@ -392,18 +396,18 @@ const styles = {
     display: 'grid',
     gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
     gap: '2px',
-    background: 'var(--black)',
-    border: '1.5px solid var(--black)',
+    background: 'var(--fg)',
+    border: '1.5px solid var(--fg)',
   },
   pricingCard: {
-    background: 'var(--yellow)',
+    background: 'var(--bg)',
     padding: '32px 28px',
   },
   pricingLabel: {
     fontFamily: 'var(--font-mono)',
     fontSize: '11px',
     letterSpacing: '0.1em',
-    opacity: 0.45,
+    opacity: 0.65,
     marginBottom: '12px',
   },
   pricingValue: {
@@ -421,7 +425,7 @@ const styles = {
  
   // FOOTER
   footer: {
-    borderTop: '1.5px solid var(--black)',
+    borderTop: '1.5px solid var(--fg)',
     padding: '40px',
     display: 'flex',
     alignItems: 'center',
@@ -437,7 +441,7 @@ const styles = {
   footerTag: {
     fontFamily: 'var(--font-body)',
     fontSize: '13px',
-    opacity: 0.45,
+    opacity: 0.65,
     flex: 1,
     fontStyle: 'italic',
   },
@@ -445,7 +449,7 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
     letterSpacing: '0.06em',
-    opacity: 0.5,
+    opacity: 0.65,
     borderBottom: '1px solid currentColor',
     paddingBottom: '1px',
   },

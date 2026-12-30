@@ -9,6 +9,11 @@ import Tip from './pages/Tip'
 import TipThanks from './pages/TipThanks'
 import Onboarding from './pages/Onboarding.jsx'
 
+// These pages have their own look, so their text should not pick up the site's yellow.
+function OwnColors({ children }) {
+  return <div style={{ display: 'contents', color: 'var(--black)' }}>{children}</div>
+}
+
 export default function App() {
   return (
     <>
@@ -16,11 +21,11 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/create" element={<Create />} />
-        <Route path="/map" element={<MapPage />} />
+        <Route path="/map" element={<OwnColors><MapPage /></OwnColors>} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/tip" element={<Tip />} />
         <Route path="/tip/thanks" element={<TipThanks />} />
-        <Route path="/onboarding" element={<Onboarding />} />
+        <Route path="/onboarding" element={<OwnColors><Onboarding /></OwnColors>} />
       </Routes>
     </>
   )

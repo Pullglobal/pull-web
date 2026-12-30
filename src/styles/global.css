@@ -13,6 +13,13 @@
   --blue: #1E3A8A;
   --green: #00C97C;
   --gray: #888888;
+
+  /* Site theme: page color and text color */
+  --bg: var(--black);
+  --fg: var(--yellow);
+  --line: color-mix(in srgb, var(--fg) 28%, transparent);
+  --blue-bright: #3B6CF6;
+
   --font-mono: 'Neuropol', monospace;
   --font-body: 'DM Sans', sans-serif;
 }
@@ -28,8 +35,8 @@ html {
 }
 
 body {
-  background: var(--yellow);
-  color: var(--black);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
@@ -50,4 +57,9 @@ button {
 
 input, textarea, select {
   font-family: var(--font-body);
+}
+
+select option {
+  background: var(--bg);
+  color: var(--fg);
 }

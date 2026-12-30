@@ -64,7 +64,7 @@ const gateStyles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: 'var(--yellow)',
+    background: 'var(--bg)',
     padding: '40px 20px',
   },
   card: {
@@ -103,21 +103,22 @@ const gateStyles = {
     fontSize: '14px',
     letterSpacing: '0.06em',
     padding: '14px 16px',
-    border: '1.5px solid var(--black)',
+    border: '1.5px solid var(--fg)',
     borderRadius: '2px',
     background: 'transparent',
+    color: 'var(--fg)',
     outline: 'none',
   },
   inputError: {
-    borderColor: '#cc0000',
-    color: '#cc0000',
+    borderColor: '#FF6B6B',
+    color: '#FF6B6B',
   },
   btn: {
     fontFamily: 'var(--font-mono)',
     fontSize: '18px',
     fontWeight: 700,
-    background: 'var(--black)',
-    color: 'var(--yellow)',
+    background: 'var(--fg)',
+    color: 'var(--bg)',
     border: 'none',
     borderRadius: '2px',
     padding: '14px 20px',
@@ -320,8 +321,8 @@ export default function Create() {
               <div key={s} style={styles.stepPill}>
                 <div style={{
                   ...styles.stepDot,
-                  background: i + 1 <= step ? 'var(--black)' : 'transparent',
-                  border: '1.5px solid var(--black)',
+                  background: i + 1 <= step ? 'var(--fg)' : 'transparent',
+                  border: '1.5px solid var(--fg)',
                 }} />
                 <span style={{
                   ...styles.stepLabel,
@@ -350,7 +351,7 @@ export default function Create() {
                 <button
                   style={{
                     ...styles.toggleBtn,
-                    background: isProject ? 'var(--blue)' : '#888',
+                    background: isProject ? 'var(--blue-bright)' : '#555',
                   }}
                   onClick={() => setIsProject(!isProject)}
                 >
@@ -487,7 +488,7 @@ export default function Create() {
                 <button
                   style={{
                     ...styles.toggleBtn,
-                    background: isScheduled ? 'var(--blue)' : '#bb2424',
+                    background: isScheduled ? 'var(--blue-bright)' : '#bb2424',
                   }}
                   onClick={() => setIsScheduled(!isScheduled)}
                 >
@@ -520,7 +521,7 @@ export default function Create() {
                 <button
                   style={{
                     ...styles.toggleBtn,
-                    background: tipEnabled ? '#1a7a4a' : '#888',
+                    background: tipEnabled ? '#1a7a4a' : '#555',
                   }}
                   onClick={() => setTipEnabled(!tipEnabled)}
                 >
@@ -531,7 +532,7 @@ export default function Create() {
 
             {/* CTA */}
             {uploadError && (
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#B00020', textAlign: 'center' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#FF6B6B', textAlign: 'center' }}>
                 {uploadError}
               </p>
             )}
@@ -595,29 +596,31 @@ const fieldStyles = {
     opacity: 0.6,
   },
   input: {
-    background: 'rgba(255,255,255,0.55)',
-    border: '1.5px solid rgba(10,10,10,0.2)',
+    background: 'rgba(255,255,255,0.08)',
+    border: '1.5px solid var(--line)',
     borderRadius: '4px',
     padding: '14px 16px',
     fontSize: '15px',
     fontFamily: 'var(--font-body)',
-    color: 'var(--black)',
+    color: 'var(--fg)',
+    colorScheme: 'dark',
     outline: 'none',
     width: '100%',
   },
   select: {
-    background: 'rgba(255,255,255,0.55)',
-    border: '1.5px solid rgba(10,10,10,0.2)',
+    background: 'rgba(255,255,255,0.08)',
+    border: '1.5px solid var(--line)',
     borderRadius: '4px',
     padding: '14px 16px',
     fontSize: '15px',
     fontFamily: 'var(--font-body)',
-    color: 'var(--black)',
+    color: 'var(--fg)',
+    colorScheme: 'dark',
     outline: 'none',
     width: '100%',
     cursor: 'pointer',
     appearance: 'none',
-    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230A0A0A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`,
+    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F5C518' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`,
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'right 16px center',
     paddingRight: '40px',
@@ -642,7 +645,7 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
     letterSpacing: '0.1em',
-    opacity: 0.4,
+    opacity: 0.65,
     marginBottom: '16px',
   },
   title: {
@@ -664,7 +667,7 @@ const styles = {
     display: 'flex',
     gap: '32px',
     marginBottom: '48px',
-    borderBottom: '1.5px solid rgba(10,10,10,0.12)',
+    borderBottom: '1.5px solid var(--line)',
     paddingBottom: '24px',
     flexWrap: 'wrap',
   },
@@ -694,7 +697,7 @@ const styles = {
     flexDirection: 'column',
     gap: '12px',
     paddingTop: '8px',
-    borderTop: '1px solid rgba(10,10,10,0.1)',
+    borderTop: '1px solid var(--line)',
   },
   sectionLabel: {
     fontFamily: 'var(--font-mono)',
@@ -706,7 +709,7 @@ const styles = {
   sectionHint: {
     fontFamily: 'var(--font-body)',
     fontSize: '12px',
-    opacity: 0.5,
+    opacity: 0.65,
     marginTop: '2px',
     lineHeight: 1.5,
   },
@@ -715,20 +718,20 @@ const styles = {
     fontSize: '13px',
     letterSpacing: '0.06em',
     fontWeight: 700,
-    background: 'var(--blue)',
-    color: 'white',
+    background: 'transparent',
+    color: 'var(--fg)',
     padding: '14px 20px',
     borderRadius: '4px',
     cursor: 'pointer',
-    border: 'none',
+    border: '1.5px solid var(--fg)',
     textAlign: 'center',
   },
   fileCard: {
     display: 'flex',
     alignItems: 'center',
     gap: '10px',
-    background: 'rgba(255,255,255,0.7)',
-    border: '1.5px solid rgba(10,10,10,0.1)',
+    background: 'rgba(255,255,255,0.08)',
+    border: '1.5px solid var(--line)',
     borderRadius: '4px',
     padding: '12px 16px',
   },
@@ -738,7 +741,7 @@ const styles = {
   fileName: {
     fontFamily: 'var(--font-body)',
     fontSize: '14px',
-    color: 'var(--black)',
+    color: 'var(--fg)',
     opacity: 0.8,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -748,9 +751,9 @@ const styles = {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
     letterSpacing: '0.06em',
-    color: '#B00020',
-    background: 'rgba(176,0,32,0.08)',
-    border: '1px solid rgba(176,0,32,0.2)',
+    color: '#FF6B6B',
+    background: 'rgba(255,107,107,0.1)',
+    border: '1px solid rgba(255,107,107,0.4)',
     borderRadius: '4px',
     padding: '10px 16px',
     cursor: 'pointer',
@@ -761,7 +764,7 @@ const styles = {
     aspectRatio: '1 / 1',
     objectFit: 'cover',
     borderRadius: '6px',
-    border: '1.5px solid rgba(10,10,10,0.1)',
+    border: '1.5px solid var(--line)',
   },
   scheduleRow: {
     display: 'flex',
@@ -785,11 +788,12 @@ const styles = {
   dateInput: {
     fontFamily: 'var(--font-body)',
     fontSize: '15px',
-    background: 'rgba(255,255,255,0.55)',
-    border: '1.5px solid rgba(10,10,10,0.2)',
+    background: 'rgba(255,255,255,0.08)',
+    border: '1.5px solid var(--line)',
     borderRadius: '4px',
     padding: '14px 16px',
-    color: 'var(--black)',
+    color: 'var(--fg)',
+    colorScheme: 'dark',
     outline: 'none',
     width: '100%',
   },
@@ -806,7 +810,7 @@ const styles = {
   trackIndex: {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
-    opacity: 0.4,
+    opacity: 0.65,
     width: '16px',
     textAlign: 'right',
     flexShrink: 0,
@@ -814,7 +818,7 @@ const styles = {
   trackRemoveBtn: {
     fontFamily: 'var(--font-mono)',
     fontSize: '12px',
-    color: '#B00020',
+    color: '#FF6B6B',
     background: 'transparent',
     border: 'none',
     cursor: 'pointer',
@@ -828,11 +832,11 @@ const styles = {
     letterSpacing: '0.06em',
     fontWeight: 700,
     background: 'transparent',
-    border: '1.5px dashed rgba(10,10,10,0.25)',
+    border: '1.5px dashed var(--line)',
     borderRadius: '4px',
     padding: '12px',
     cursor: 'pointer',
-    color: 'var(--black)',
+    color: 'var(--fg)',
     opacity: 0.6,
     textAlign: 'center',
   },
@@ -841,8 +845,8 @@ const styles = {
     fontSize: '15px',
     fontWeight: 700,
     letterSpacing: '0.04em',
-    background: 'var(--black)',
-    color: 'var(--yellow)',
+    background: 'var(--fg)',
+    color: 'var(--bg)',
     padding: '18px 32px',
     borderRadius: '2px',
     cursor: 'pointer',
@@ -853,7 +857,7 @@ const styles = {
   legal: {
     fontFamily: 'var(--font-body)',
     fontSize: '12px',
-    opacity: 0.4,
+    opacity: 0.65,
     lineHeight: 1.7,
     textAlign: 'center',
   },

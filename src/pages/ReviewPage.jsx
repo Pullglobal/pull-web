@@ -128,8 +128,13 @@ function CheckoutForm({ finalTotal, onSuccess }) {
                 base: {
                   fontFamily: 'DM Sans, sans-serif',
                   fontSize: '15px',
-                  color: '#0A0A0A',
+                  color: '#F5C518',
+                  iconColor: '#F5C518',
                   '::placeholder': { color: '#aaa' },
+                },
+                invalid: {
+                  color: '#FF6B6B',
+                  iconColor: '#FF6B6B',
                 },
               },
             }} />
@@ -235,7 +240,7 @@ export default function ReviewPage() {
             disabled={!!promoApplied}
           />
           <button
-            style={{ ...s.promoBtn, background: promoApplied ? '#00C97C' : 'var(--blue)' }}
+            style={{ ...s.promoBtn, background: promoApplied ? '#00875A' : 'var(--blue-bright)' }}
             onClick={handleApplyPromo}
             disabled={!!promoApplied || !promoCode.trim()}
           >
@@ -266,7 +271,7 @@ function Row({ label, value, large, green }) {
       <span style={{
         ...s.rowValue,
         fontSize: large ? '22px' : '15px',
-        color: green ? '#00C97C' : large ? 'var(--blue)' : 'var(--black)',
+        color: green ? '#00C97C' : 'var(--fg)',
       }}>
         {value}
       </span>
@@ -277,24 +282,24 @@ function Row({ label, value, large, green }) {
 const s = {
   page: { paddingTop: '64px', minHeight: '100vh', paddingBottom: '80px' },
   inner: { maxWidth: '560px', margin: '0 auto', padding: '60px 40px' },
-  eyebrow: { fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', opacity: 0.4, marginBottom: '16px' },
+  eyebrow: { fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', opacity: 0.65, marginBottom: '16px' },
   title: { fontFamily: 'var(--font-mono)', fontSize: 'clamp(28px, 5vw, 44px)', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '32px' },
 
   card: {
-    background: 'rgba(255,255,255,0.5)', border: '1.5px solid rgba(10,10,10,0.12)',
+    background: 'rgba(255,255,255,0.08)', border: '1.5px solid var(--line)',
     borderRadius: '8px', padding: '24px', marginBottom: '20px',
     display: 'flex', flexDirection: 'column', gap: '12px',
   },
   row: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px' },
-  rowLabel: { fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', opacity: 0.45, flexShrink: 0 },
+  rowLabel: { fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', opacity: 0.65, flexShrink: 0 },
   rowValue: { fontFamily: 'var(--font-mono)', fontWeight: 700, textAlign: 'right', wordBreak: 'break-word' },
-  divider: { borderTop: '1px solid rgba(10,10,10,0.1)', margin: '4px 0' },
+  divider: { borderTop: '1px solid var(--line)', margin: '4px 0' },
 
   promoRow: { display: 'flex', gap: '10px', marginBottom: '8px' },
   promoInput: {
     flex: 1, fontFamily: 'var(--font-body)', fontSize: '14px',
-    background: 'rgba(255,255,255,0.6)', border: '1.5px solid rgba(10,10,10,0.15)',
-    borderRadius: '4px', padding: '12px 16px', outline: 'none',
+    background: 'rgba(255,255,255,0.08)', border: '1.5px solid var(--line)',
+    borderRadius: '4px', padding: '12px 16px', outline: 'none', color: 'var(--fg)', colorScheme: 'dark',
   },
   promoBtn: {
     fontFamily: 'var(--font-mono)', fontSize: '13px', fontWeight: 700,
@@ -303,26 +308,26 @@ const s = {
   },
 
   cardWrapper: { display: 'flex', flexDirection: 'column', gap: '8px' },
-  cardLabel: { fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', opacity: 0.5 },
+  cardLabel: { fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', opacity: 0.65 },
   cardBox: {
-    background: 'rgba(255,255,255,0.7)', border: '1.5px solid rgba(10,10,10,0.15)',
+    background: 'rgba(255,255,255,0.08)', border: '1.5px solid var(--line)',
     borderRadius: '4px', padding: '14px 16px',
   },
 
-  errorText: { fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#B00020', marginBottom: '8px' },
+  errorText: { fontFamily: 'var(--font-mono)', fontSize: '12px', color: '#FF6B6B', marginBottom: '8px' },
 
   payBtn: {
     width: '100%', fontFamily: 'var(--font-mono)', fontSize: '15px', fontWeight: 700,
-    letterSpacing: '0.04em', background: 'var(--black)', color: 'var(--yellow)',
+    letterSpacing: '0.04em', background: 'var(--fg)', color: 'var(--bg)',
     border: 'none', borderRadius: '4px', padding: '16px 24px', cursor: 'pointer',
   },
   backBtn: {
-    fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--blue)',
+    fontFamily: 'var(--font-mono)', fontSize: '13px', color: 'var(--fg)',
     background: 'transparent', border: 'none', cursor: 'pointer', fontWeight: 700,
-    letterSpacing: '0.04em', borderBottom: '1.5px solid var(--blue)', paddingBottom: '2px',
+    letterSpacing: '0.04em', borderBottom: '1.5px solid var(--fg)', paddingBottom: '2px',
     marginTop: '16px', display: 'inline-block',
   },
-  legal: { fontFamily: 'var(--font-body)', fontSize: '12px', opacity: 0.35, lineHeight: 1.7, textAlign: 'center', marginTop: '20px' },
+  legal: { fontFamily: 'var(--font-body)', fontSize: '12px', opacity: 0.65, lineHeight: 1.7, textAlign: 'center', marginTop: '20px' },
 
   successBox: { display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '60px 0', gap: '16px' },
   successIcon: { fontSize: '56px' },
@@ -330,7 +335,7 @@ const s = {
   successSub: { fontFamily: 'var(--font-body)', fontSize: '16px', opacity: 0.6, maxWidth: '360px', lineHeight: 1.7 },
   successBtn: {
     marginTop: '16px', fontFamily: 'var(--font-mono)', fontSize: '14px', fontWeight: 700,
-    letterSpacing: '0.04em', background: 'var(--black)', color: 'var(--yellow)',
+    letterSpacing: '0.04em', background: 'var(--fg)', color: 'var(--bg)',
     border: 'none', borderRadius: '4px', padding: '14px 28px', cursor: 'pointer',
   },
 }

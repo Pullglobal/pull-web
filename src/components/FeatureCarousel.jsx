@@ -54,6 +54,7 @@ const SPEED = 32 // pixels per second
 const MAP_STYLE = 'mapbox://styles/mapbox/streets-v12' // same style as the drop map
 const MAP_CENTER = [-70, 18] // longitude, latitude. Change the longitude to turn the globe.
 const HORIZON_GAP = 28 // pixels of sky above the globe
+const SKY = '#0a0a0a' // color behind the globe
 const DROP_ZOOM = 12 // how close the globe flies in. Higher is closer.
 
 /* ------------------------------------------------------------------ */
@@ -285,13 +286,10 @@ function GlobeBackdrop({ target, stageRef, onReady }) {
         })
         map.addControl(new mapboxgl.AttributionControl({ compact: true }))
         map.on('style.load', () => {
-          // The sky takes the page color, so the globe rises out of the page.
-          const page = getComputedStyle(document.body).backgroundColor
-          const sky = page && page !== 'rgba(0, 0, 0, 0)' ? page : '#edc746'
           map.setFog({
             color: '#ffffff',
-            'high-color': sky,
-            'space-color': sky,
+            'high-color': SKY,
+            'space-color': SKY,
             'horizon-blend': 0.01,
             'star-intensity': 0,
           })
@@ -516,6 +514,7 @@ function Album({ drop, isOpen, isCopy, onToggle, onBroken }) {
 
 const css = `
 .fc-band {
+  background: ${SKY};
   position: relative;
   padding: clamp(110px, 14vw, 200px) 0 clamp(48px, 8vw, 120px);
   overflow: hidden;
@@ -545,7 +544,7 @@ const css = `
   -webkit-overflow-scrolling: touch;
 }
 .fc-track::-webkit-scrollbar { display: none; }
-.fc-track:focus-visible { outline: 3px solid #0a0a0a; outline-offset: 6px; }
+.fc-track:focus-visible { outline: 3px solid #6eff8e; outline-offset: 6px; }
 .fc-set {
   display: flex;
   flex: none;
@@ -561,7 +560,7 @@ const css = `
   padding: 32px 28px 36px;
   border: 2px solid #0a0a0a;
   border-radius: 28px;
-  background: #edc746;
+  background: var(--yellow);
   color: #0a0a0a;
 }
 .fc-icon { display: block; width: 72px; height: 72px; margin-bottom: 36px; }
@@ -588,7 +587,7 @@ const css = `
   border: 0;
   border-radius: 22px;
   background: #0a0a0a;
-  color: #edc746;
+  color: var(--yellow);
   font-family: var(--font-mono, 'Neuropol', sans-serif);
   font-size: 13px;
   cursor: pointer;
@@ -646,7 +645,7 @@ const css = `
   flex-direction: column;
   padding: 18px;
   background: #0a0a0a;
-  color: #edc746;
+  color: var(--yellow);
   transform: rotateY(180deg);
   font-family: 'DM Sans', sans-serif;
 }
@@ -670,7 +669,7 @@ const css = `
   min-height: 44px;
   margin-top: auto;
   border-radius: 14px;
-  background: #edc746;
+  background: var(--yellow);
   color: #0a0a0a;
   font-size: 15px;
   font-weight: 700;
@@ -683,8 +682,8 @@ const css = `
   height: 22px;
   border: 4px solid #0a0a0a;
   border-radius: 50%;
-  background: #edc746;
-  box-shadow: 0 0 0 10px rgba(237, 199, 70, 0.45);
+  background: var(--yellow);
+  box-shadow: 0 0 0 10px rgba(245, 197, 24, 0.45);
   box-sizing: border-box;
 }
 @media (prefers-reduced-motion: reduce) {
