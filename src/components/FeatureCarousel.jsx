@@ -45,7 +45,7 @@ const EXTRA_DROPS = []
 
 const MAX_ALBUMS = 16
 const SHOW_UPCOMING = false // true also shows drops that have not started yet
-const HIDE = ['hjknm', 'random doodle', 'Strange', 'hbkb' , 'cvbn', 'Bite My Tongue', 'Track Name'] // just add new titles with quotes to keep it out of roation - zay
+const HIDE = ['hjknm', 'random doodle', 'Strange', 'hbkb' , 'cvbn', 'Bite My Tongue', 'Track Name', 'LKN', 'LIN', 'BANGA', ] // just add new titles with quotes to keep it out of roation - zay
 const APP_STORE = 'https://apps.apple.com/app/id6776660921'
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.zaylewistech.pull'
 
