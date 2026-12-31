@@ -618,7 +618,7 @@ export default function Create() {
                   <p style={styles.sectionLabel}>Team Options</p>
                   <p style={styles.sectionHint}>
                     {teamUnlocked
-                      ? 'Choose how many survey questions listeners get on this drop.'
+                      ? 'Choose how many survey questions listeners get on this drop (You can edit additional questions on the backend with SQL commands)'
                       : 'For the Pull team.'}
                   </p>
                 </div>
