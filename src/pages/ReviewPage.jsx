@@ -60,6 +60,7 @@ function CheckoutForm({ finalTotal, onSuccess }) {
       is_project: draftDrop.isProject ?? false,
       tracks: draftDrop.tracks ?? [],
       tip_enabled: draftDrop.tipEnabled ?? false,
+      survey_tier: draftDrop.surveyTier ?? 'standard', // NEW
     }))
     const { error } = await supabase.from('nodes').insert(rows)
     if (error) throw error
@@ -222,6 +223,10 @@ export default function ReviewPage() {
           )}
           {draftDrop?.tipEnabled && (
             <Row label="Tip Jar" value="Enabled ✓" green />
+          )}
+          {/* NEW: shown only when the team picked a non-default survey tier */}
+          {draftDrop?.surveyTier && draftDrop.surveyTier !== 'standard' && (
+            <Row label="Survey Tier" value={draftDrop.surveyTier.replace(/_/g, ' ')} />
           )}
           <div style={s.divider} />
           {discount > 0 && (

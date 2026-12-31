@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useMapStore } from '../store/useMapStore'
@@ -7,6 +7,10 @@ import { useMapStore } from '../store/useMapStore'
    Password Gate
 ====================================================== */
 const ACCESS_PASSWORD = 'EMPFREE'
+
+// NEW: team-only options (survey tier). Client-side check, so it only keeps
+// casual users out. Change this to whatever you want.
+const TEAM_CODE = 'PULLTEAM'
 
 function PasswordGate({ children }) {
   const [unlocked, setUnlocked] = useState(false)
@@ -154,6 +158,11 @@ function parseTimeToMs(str) {
   return 0
 }
 
+// NEW: "white_glove" → "White glove"
+function tierLabel(t) {
+  return t.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
+}
+
 /* ======================================================
    Create Page
 ====================================================== */
@@ -199,7 +208,75 @@ export default function Create() {
   // Tip jar state — off by default
   const [tipEnabled, setTipEnabled] = useState(false)
 
+  // NEW: team options / survey tier state
+  const [teamOpen, setTeamOpen] = useState(false)
+  const [teamInput, setTeamInput] = useState('')
+  const [teamUnlocked, setTeamUnlocked] = useState(false)
+  const [teamError, setTeamError] = useState(false)
+  const [tiers, setTiers] = useState([]) // [{ tier, description, prompts: [] }]
+  const [tiersFailed, setTiersFailed] = useState(false)
+  const [surveyTier, setSurveyTier] = useState('standard')
+
   const update = (k, v) => setForm(prev => ({ ...prev, [k]: v }))
+
+  // NEW: unlock the team section
+  const handleTeamUnlock = () => {
+    if (teamInput.trim().toUpperCase() === TEAM_CODE) {
+      setTeamUnlocked(true)
+      setTeamOpen(false)
+      setTeamInput('')
+    } else {
+      setTeamError(true)
+      setTeamInput('')
+      setTimeout(() => setTeamError(false), 2000)
+    }
+  }
+
+  // NEW: load tiers + what each one asks, once the team section is unlocked
+  useEffect(() => {
+    if (!teamUnlocked) return
+    let cancelled = false
+
+    ;(async () => {
+      try {
+        const [tiersRes, tqRes] = await Promise.all([
+          supabase.from('survey_tiers').select('tier, description'),
+          supabase
+            .from('survey_tier_questions')
+            .select('tier, position, survey_questions(prompt, active)')
+            .order('position', { ascending: true }),
+        ])
+        if (cancelled) return
+        if (tiersRes.error || !tiersRes.data) {
+          setTiersFailed(true)
+          return
+        }
+
+        const promptsByTier = {}
+        for (const row of tqRes.data || []) {
+          const q = Array.isArray(row.survey_questions)
+            ? row.survey_questions[0]
+            : row.survey_questions
+          if (!q || q.active === false) continue
+          if (!promptsByTier[row.tier]) promptsByTier[row.tier] = []
+          promptsByTier[row.tier].push(q.prompt)
+        }
+
+        const list = tiersRes.data
+          .map((t) => ({ ...t, prompts: promptsByTier[t.tier] || [] }))
+          .sort(
+            (a, b) =>
+              a.prompts.length - b.prompts.length || a.tier.localeCompare(b.tier)
+          )
+        setTiers(list)
+        setTiersFailed(false)
+      } catch (err) {
+        if (!cancelled) setTiersFailed(true)
+      }
+    })()
+
+    return () => { cancelled = true }
+  }, [teamUnlocked])
 
   const handleAudioChange = (e) => {
     const file = e.target.files[0]
@@ -290,6 +367,7 @@ export default function Create() {
         isProject,
         tracks,
         tipEnabled,
+        surveyTier, // NEW: 'standard' unless the team picked another tier
       }
 
       setDraftDrop(draft)
@@ -300,6 +378,9 @@ export default function Create() {
       setUploading(false)
     }
   }
+
+  // NEW: the tier currently selected, for the preview
+  const selectedTier = tiers.find((t) => t.tier === surveyTier)
 
   return (
     <PasswordGate>
@@ -528,6 +609,90 @@ export default function Create() {
                   {tipEnabled ? 'Tips On ✓' : 'Tips Off'}
                 </button>
               </div>
+            </div>
+
+            {/* NEW: TEAM OPTIONS (survey tier) */}
+            <div style={styles.sectionBlock}>
+              <div style={styles.scheduleRow}>
+                <div>
+                  <p style={styles.sectionLabel}>Team Options</p>
+                  <p style={styles.sectionHint}>
+                    {teamUnlocked
+                      ? 'Choose how many survey questions listeners get on this drop.'
+                      : 'For the Pull team.'}
+                  </p>
+                </div>
+                {!teamUnlocked && (
+                  <button
+                    style={{ ...styles.toggleBtn, background: '#555' }}
+                    onClick={() => setTeamOpen(!teamOpen)}
+                  >
+                    {teamOpen ? 'Close' : 'Open'}
+                  </button>
+                )}
+              </div>
+
+              {!teamUnlocked && teamOpen && (
+                <div style={styles.teamRow}>
+                  <input
+                    style={{
+                      ...fieldStyles.input,
+                      flex: 1,
+                      ...(teamError ? { borderColor: '#FF6B6B', color: '#FF6B6B' } : {}),
+                    }}
+                    type="password"
+                    autoComplete="off"
+                    placeholder={teamError ? 'Incorrect code' : 'Team code'}
+                    value={teamInput}
+                    onChange={e => setTeamInput(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleTeamUnlock()}
+                  />
+                  <button style={styles.uploadBtn} onClick={handleTeamUnlock}>
+                    Unlock
+                  </button>
+                </div>
+              )}
+
+              {teamUnlocked && (
+                <>
+                  <div style={fieldStyles.wrapper}>
+                    <label style={fieldStyles.label}>Survey Tier</label>
+                    <select
+                      style={fieldStyles.select}
+                      value={surveyTier}
+                      onChange={e => setSurveyTier(e.target.value)}
+                    >
+                      {tiers.length === 0 && (
+                        <option value="standard">Standard</option>
+                      )}
+                      {tiers.map(t => (
+                        <option key={t.tier} value={t.tier}>
+                          {tierLabel(t.tier)} ({t.prompts.length} extra)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {tiersFailed && (
+                    <p style={styles.sectionHint}>
+                      Couldn't load tiers. This drop will use Standard.
+                    </p>
+                  )}
+
+                  {selectedTier && (
+                    <div style={styles.tierPreview}>
+                      <p style={styles.sectionHint}>
+                        {selectedTier.description || 'Listeners will be asked:'}
+                      </p>
+                      <p style={styles.tierLine}>· How far did you travel?</p>
+                      {selectedTier.prompts.map((p, i) => (
+                        <p key={i} style={styles.tierLine}>· {p}</p>
+                      ))}
+                      <p style={styles.tierLine}>· Email / phone (optional)</p>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
 
             {/* CTA */}
@@ -839,6 +1004,26 @@ const styles = {
     color: 'var(--fg)',
     opacity: 0.6,
     textAlign: 'center',
+  },
+  // NEW: team options styles
+  teamRow: {
+    display: 'flex',
+    gap: '8px',
+  },
+  tierPreview: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    background: 'rgba(255,255,255,0.05)',
+    border: '1px solid var(--line)',
+    borderRadius: '4px',
+    padding: '12px 16px',
+  },
+  tierLine: {
+    fontFamily: 'var(--font-body)',
+    fontSize: '13px',
+    opacity: 0.8,
+    lineHeight: 1.5,
   },
   nextBtn: {
     fontFamily: 'var(--font-mono)',
